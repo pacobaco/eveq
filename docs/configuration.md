@@ -76,6 +76,8 @@ Hosted preview domains are ignored in public copy.
 | `EVEQ_SCENE_CAMERA` | Default switch-camera scene | optional | `Main` | `Guitar close` | public |
 | `EVEQ_SCENE_SCREEN` | Screen-cast scene | optional | `Screen` | `Screen` | public |
 | `EVEQ_CONTROL_PATH` | Control queue JSON path | optional | `data/live-control.json` | | local path |
+| `EVEQ_FIELD_PATH` | Field-session JSON path | optional | `data/live-field.json` | | local path |
+| `EVEQ_CONTROL_MEMORY` | Keep control/field state in memory | optional, tests | off | `1` | local |
 | `POSTGRES_URL` | Session storage | optional | JSON files | *(set in the host)* | secret |
 | `DATABASE_URL` | Fallback database URL | optional | JSON files | *(set in the host)* | secret |
 | `LIVE_STORE_PATH` | JSON session file | optional | `data/live-sessions.json` | `/var/eveq/live-sessions.json` | local path |

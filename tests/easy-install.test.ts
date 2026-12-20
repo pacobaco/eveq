@@ -195,8 +195,11 @@ describe('PWA, MIDI screen mapping, and CI matrix', () => {
     const ci = readFileSync(path.join(process.cwd(), '.github/workflows/ci.yml'), 'utf8');
     expect(ci).not.toContain('macos-13');
     const readme = readFileSync(path.join(process.cwd(), 'README.md'), 'utf8');
+    expect(readme).toContain('Own your stage');
     expect(readme).toContain('Deploy with Vercel');
     expect(readme).toContain('docker run --rm -p 3000:3000 --env-file .env.local eveq');
+    expect(readme).toContain('johnnybabylon.com/live');
+    expect(readme).toContain('All rights reserved, private repo');
     expect(readme).not.toContain('vercel.app');
     expect(readme.toLowerCase()).not.toMatch(/\b(price|trial|\$\d)/);
   });
