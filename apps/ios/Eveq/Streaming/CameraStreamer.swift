@@ -42,8 +42,10 @@ final class CameraStreamer: ObservableObject {
         }
 
         try? await mixer.attachAudio(AVCaptureDevice.default(for: .audio))
-        try? await mixer.attachVideo(camera(for: cameraPosition)) { unit in
-            unit.isVideoMirrored = self.cameraPosition == .front
+        let position = cameraPosition
+        let mirrored = position == .front
+        try? await mixer.attachVideo(camera(for: position)) { unit in
+            unit.isVideoMirrored = mirrored
         }
         try? await mixer.setFrameRate(30)
         await mixer.startRunning()
@@ -62,8 +64,10 @@ final class CameraStreamer: ObservableObject {
 
     func flipCamera() async {
         cameraPosition = cameraPosition == .back ? .front : .back
-        try? await mixer.attachVideo(camera(for: cameraPosition)) { unit in
-            unit.isVideoMirrored = self.cameraPosition == .front
+        let position = cameraPosition
+        let mirrored = position == .front
+        try? await mixer.attachVideo(camera(for: position)) { unit in
+            unit.isVideoMirrored = mirrored
         }
     }
 

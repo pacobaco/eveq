@@ -39,20 +39,21 @@ final class PhoneSession: NSObject, ObservableObject, WCSessionDelegate {
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any], replyHandler: @escaping ([String: Any]) -> Void) {
+        let action = message["action"] as? String ?? ""
         Task { @MainActor in
-            let reply = await self.handle(message)
+            let reply = await self.handle(action: action)
             replyHandler(reply)
         }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        let action = message["action"] as? String ?? ""
         Task { @MainActor in
-            _ = await self.handle(message)
+            _ = await self.handle(action: action)
         }
     }
 
-    private func handle(_ message: [String: Any]) async -> [String: Any] {
-        let action = message["action"] as? String ?? ""
+    private func handle(action: String) async -> [String: Any] {
         do {
             let client = try EveqAPIClient()
             let status: ControlStatus

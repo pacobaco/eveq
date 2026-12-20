@@ -56,8 +56,17 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
         isBusy = true
         if WCSession.isSupported(), WCSession.default.isReachable {
             WCSession.default.sendMessage(["action": action], replyHandler: { [weak self] reply in
+                let ok = reply["ok"] as? Bool
+                let error = reply["error"] as? String
+                let state = reply["state"] as? String
+                let scene = reply["scene"] as? String
                 Task { @MainActor in
-                    self?.apply(reply)
+                    var payload: [String: Any] = [:]
+                    if let ok { payload["ok"] = ok }
+                    if let error { payload["error"] = error }
+                    if let state { payload["state"] = state }
+                    if let scene { payload["scene"] = scene }
+                    self?.apply(payload)
                 }
             }, errorHandler: { [weak self] _ in
                 Task { @MainActor in
@@ -115,14 +124,24 @@ final class WatchModel: NSObject, ObservableObject, WCSessionDelegate {
     nonisolated func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        let state = applicationContext["state"] as? String
+        let scene = applicationContext["scene"] as? String
         Task { @MainActor in
-            self.apply(applicationContext.merging(["ok": true]) { current, _ in current })
+            var reply: [String: Any] = ["ok": true]
+            if let state { reply["state"] = state }
+            if let scene { reply["scene"] = scene }
+            self.apply(reply)
         }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        let state = message["state"] as? String
+        let scene = message["scene"] as? String
         Task { @MainActor in
-            self.apply(message.merging(["ok": true]) { current, _ in current })
+            var reply: [String: Any] = ["ok": true]
+            if let state { reply["state"] = state }
+            if let scene { reply["scene"] = scene }
+            self.apply(reply)
         }
     }
 }
