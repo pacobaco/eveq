@@ -7,9 +7,9 @@ npm run lint
 npm run build
 ```
 
-Tests cover the live flag, schedule, embeds, archive, extras, brand isolation, embed allowlist, public JSON 404s, stream providers, the bridge registry, MIDI mapping, auth, the control queue, control auth, idempotency, and field mode.
+Tests cover the live flag, schedule, embeds, archive, extras, brand isolation, embed allowlist, public JSON 404s, stream providers, the bridge registry, MIDI mapping, auth, the control queue, control auth, idempotency, field mode, the powered-by badge flag, and launch-kit copy.
 
-CI runs the same checks on Ubuntu, Windows, and macOS.
+CI runs the same checks on Ubuntu, Windows, and macOS (`macos-latest`).
 
 The iOS workflow generates the Xcode project with XcodeGen and builds the iOS and watchOS apps for the simulator on `macos-latest` only.
 

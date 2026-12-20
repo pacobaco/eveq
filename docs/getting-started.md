@@ -39,3 +39,4 @@ EVEQ_THEME=johnny-babylon
 - [configuration.md](configuration.md)
 - [deployment/vercel.md](deployment/vercel.md)
 - [embedding.md](embedding.md)
+- [marketing/positioning.md](marketing/positioning.md)
