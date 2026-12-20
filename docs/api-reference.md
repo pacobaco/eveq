@@ -37,6 +37,33 @@ GET is public while live is on. POST needs the overlay secret.
 
 Auth: admin secret. Sets an httpOnly cookie on POST.
 
+## POST /api/control/{go-live\|stop\|save-replay\|switch-camera}
+
+Auth: Bearer `EVEQ_CONTROL_TOKEN`. Rate-limited. Idempotent per session and action.
+
+```bash
+curl -X POST http://localhost:3000/api/control/go-live \
+  -H "Authorization: Bearer $EVEQ_CONTROL_TOKEN"
+```
+
+`POST /api/control/go-live` with `{ "mode": "field", "location": "optional" }` starts a mobile field session and does not queue a bridge command.
+
+## POST /api/control/field-live/start
+
+Same auth. Starts field mode.
+
+## POST /api/control/field-live/stop
+
+Same auth. Marks the field session ended.
+
+## GET /api/control/status
+
+Auth: Bearer `EVEQ_CONTROL_TOKEN`. Returns `{ ok, state, scene }`.
+
+## GET/POST /api/live/bridge/commands
+
+Auth: Bearer `EVEQ_BRIDGE_SECRET`. Bridge long-polls for queued commands and posts the result.
+
 ## POST /api/live/bridge
 
 Auth: Bearer `EVEQ_BRIDGE_SECRET`. Body: `{ type, source, at, payload }`.

@@ -34,6 +34,11 @@ export function liveBridgeSecret(env: Env = process.env as Env): string {
   return env.EVEQ_BRIDGE_SECRET?.trim() || '';
 }
 
+/** Apple Shortcuts / remote control. Empty keeps /api/control/* closed. */
+export function liveControlToken(env: Env = process.env as Env): string {
+  return env.EVEQ_CONTROL_TOKEN?.trim() || '';
+}
+
 export function secretAuthorized(header: string | null, expected: string): boolean {
   return archiveAuthorized(header, expected);
 }

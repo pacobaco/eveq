@@ -19,6 +19,7 @@
 - [package-usage.md](package-usage.md)
 - [api-reference.md](api-reference.md)
 - [streaming-platforms.md](streaming-platforms.md)
+- [integrations/apple-shortcuts.md](integrations/apple-shortcuts.md)
 
 ## Features
 

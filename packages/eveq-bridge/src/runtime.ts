@@ -4,6 +4,7 @@ import { createLightsAdapter } from './adapters/lights';
 import { createMidiAdapter } from './adapters/midi';
 import { createObsAdapter } from './adapters/obs';
 import { postBridgeEvent } from './client';
+import { pollControlLoop } from './poll';
 import { loadBridgeConfig, type BridgeConfig } from './config';
 import { safeLog } from './redact';
 import { getAdapter, listAdapters, registerAdapter, validateAdapterConfig } from './registry';
@@ -50,6 +51,23 @@ export async function startBridge(config: BridgeConfig = loadBridgeConfig()): Pr
       continue;
     }
     await adapter.start(adapterConfig, { emit, log: (message) => safeLog(message) });
+  }
+
+  if (secret && config.eveqBaseUrl) {
+    void pollControlLoop({
+      baseUrl: config.eveqBaseUrl,
+      secret,
+      announce: async () => {
+        await fetch(`${config.eveqBaseUrl.replace(/\/$/, '')}/api/live/going-live`, {
+          method: 'POST',
+          headers: {
+            authorization: `Bearer ${process.env.LIVE_ADMIN_SECRET || process.env.EVEQ_BRIDGE_SECRET || ''}`,
+            'content-type': 'application/json',
+          },
+          body: JSON.stringify({}),
+        }).catch(() => undefined);
+      },
+    });
   }
 }
 

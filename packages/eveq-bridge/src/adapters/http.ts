@@ -1,6 +1,14 @@
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import { localAuthorized } from '../auth';
+import { executeControlCommand, type ControlAction } from '../control';
 import type { AdapterContext, BridgeAction, BridgeAdapter } from '../types';
+
+const CONTROL_PATHS: Record<string, ControlAction> = {
+  '/control/go-live': 'go-live',
+  '/control/stop': 'stop',
+  '/control/save-replay': 'save-replay',
+  '/control/switch-camera': 'switch-camera',
+};
 
 function readBody(req: IncomingMessage): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -33,12 +41,31 @@ export function createHttpAdapter(): BridgeAdapter {
       const host = String(config.host || '127.0.0.1');
       const port = Number(config.port) || 4488;
       server = createServer(async (req: IncomingMessage, res: ServerResponse) => {
-        if (req.method !== 'POST' || req.url !== '/action') {
+        const controlAction = req.url ? CONTROL_PATHS[req.url] : undefined;
+        if (req.method !== 'POST' || (req.url !== '/action' && !controlAction)) {
           res.writeHead(404).end();
           return;
         }
         if (!localAuthorized(req.headers.authorization, secret)) {
           res.writeHead(secret ? 401 : 404).end();
+          return;
+        }
+        if (controlAction) {
+          const rawControl = await readBody(req).catch(() => '');
+          let controlBody: Record<string, unknown> = {};
+          try {
+            controlBody = rawControl ? (JSON.parse(rawControl) as Record<string, unknown>) : {};
+          } catch {
+            res.writeHead(400).end();
+            return;
+          }
+          const result = await executeControlCommand({
+            id: 'lan',
+            action: controlAction,
+            sessionId: 'lan',
+            scene: typeof controlBody.scene === 'string' ? controlBody.scene : undefined,
+          });
+          res.writeHead(200, { 'content-type': 'application/json' }).end(JSON.stringify(result));
           return;
         }
         const raw = await readBody(req).catch(() => '');

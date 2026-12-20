@@ -7,7 +7,7 @@ npm run lint
 npm run build
 ```
 
-Tests cover the live flag, schedule, embeds, archive, extras, brand isolation, embed allowlist, public JSON 404s, stream providers, and the bridge registry, MIDI mapping, and auth.
+Tests cover the live flag, schedule, embeds, archive, extras, brand isolation, embed allowlist, public JSON 404s, stream providers, the bridge registry, MIDI mapping, auth, the control queue, control auth, idempotency, and field mode.
 
 CI runs the same checks on Ubuntu, Windows, and macOS (including an Intel macOS runner when GitHub provides `macos-13`).
 

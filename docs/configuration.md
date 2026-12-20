@@ -65,6 +65,13 @@ Hosted preview domains are ignored in public copy.
 | `LIVE_ADMIN_SECRET` | Admin, going-live, set list | optional | archive/cron secret | *(set in the host)* | secret |
 | `LIVE_OVERLAY_SECRET` | Overlay POST | optional | admin secret | *(set in the host)* | secret |
 | `EVEQ_BRIDGE_SECRET` | `/api/live/bridge` | required to open bridge route | empty, route 404 | *(set in the host)* | secret |
+| `EVEQ_CONTROL_TOKEN` | `/api/control/*` for Shortcuts | required to open control routes | empty, route 404 | *(set in the host)* | secret |
+| `EVEQ_GO_LIVE_COUNTDOWN_SECONDS` | Delay after StartStream before Main | optional | `0` | `10` | public |
+| `EVEQ_SCENE_STARTING_SOON` | OBS scene at go-live | optional | `Starting Soon` | `Starting Soon` | public |
+| `EVEQ_SCENE_MAIN` | OBS scene after countdown | optional | `Main` | `Main` | public |
+| `EVEQ_SCENE_ENDING` | OBS scene after stop | optional | `Ending` | `Ending` | public |
+| `EVEQ_SCENE_CAMERA` | Default switch-camera scene | optional | `Main` | `Guitar close` | public |
+| `EVEQ_CONTROL_PATH` | Control queue JSON path | optional | `data/live-control.json` | | local path |
 | `POSTGRES_URL` | Session storage | optional | JSON files | *(set in the host)* | secret |
 | `DATABASE_URL` | Fallback database URL | optional | JSON files | *(set in the host)* | secret |
 | `LIVE_STORE_PATH` | JSON session file | optional | `data/live-sessions.json` | `/var/eveq/live-sessions.json` | local path |

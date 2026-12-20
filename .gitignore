@@ -7,5 +7,7 @@ packages/eveq/dist/
 data/live-sessions.json
 data/live-setlists.json
 data/live-extras.json
+data/live-control.json
+data/live-field.json
 eveq-bridge.config.json
 packages/eveq-bridge/eveq-bridge.config.json

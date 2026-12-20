@@ -50,6 +50,7 @@ export {
   liveAdminSecret,
   liveArchiveSecret,
   liveBridgeSecret,
+  liveControlToken,
   liveOverlaySecret,
   presentedSecret,
   secretAuthorized,
@@ -79,3 +80,24 @@ export {
 } from './server/store';
 export type { ChatMessage, GoingLiveRecord, LiveLesson, LiveSession, LiveStore, OverlayState } from './server/types';
 export { lookupCompletedLiveVideo, lookupYoutubeVideoId } from './server/youtube';
+export {
+  completeControl,
+  controlRateLimited,
+  enqueueControl,
+  isControlAction,
+  listControlCommands,
+  readControlSnapshot,
+  resetControlQueue,
+  takeQueuedControl,
+  type ControlAction,
+  type ControlCommand,
+  type ControlSnapshot,
+} from './server/control-queue';
+export {
+  getFieldSession,
+  listEndedFieldSessions,
+  resetFieldSessions,
+  startFieldSession,
+  stopFieldSession,
+  type FieldSession,
+} from './server/field-session';
