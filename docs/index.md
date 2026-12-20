@@ -22,6 +22,7 @@
 - [api-reference.md](api-reference.md)
 - [streaming-platforms.md](streaming-platforms.md)
 - [integrations/apple-shortcuts.md](integrations/apple-shortcuts.md)
+- [ios-app.md](ios-app.md)
 
 ## Features
 

@@ -11,3 +11,9 @@ data/live-control.json
 data/live-field.json
 eveq-bridge.config.json
 packages/eveq-bridge/eveq-bridge.config.json
+apps/ios/*.xcodeproj/
+apps/ios/*.xcworkspace/
+apps/ios/DerivedData/
+apps/ios/.build/
+xcuserdata/
+*.xcuserstate

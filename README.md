@@ -32,6 +32,7 @@ Johnny Babylon is the example brand. Copy values from `config/brand.example.env`
 - Stream providers: YouTube, Twitch, Kick, Owncast, HLS
 - `packages/eveq` — React components and server helpers
 - `packages/eveq-bridge` — local OBS / MIDI / HTTP / camera stub / Hue agent
+- `apps/ios` — native iPhone, iPad, and Apple Watch control app with field camera and screen broadcast
 
 ## Screenshots
 
@@ -57,7 +58,7 @@ Placeholders only. Capture these after you deploy; this repo does not ship sampl
 
 ## Docs
 
-Start at [docs/index.md](docs/index.md).
+Start at [docs/index.md](docs/index.md). Native app build notes are in [docs/ios-app.md](docs/ios-app.md).
 
 ## License
 

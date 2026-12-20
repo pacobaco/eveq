@@ -11,4 +11,6 @@ Tests cover the live flag, schedule, embeds, archive, extras, brand isolation, e
 
 CI runs the same checks on Ubuntu, Windows, and macOS (`macos-latest`).
 
+The iOS workflow generates the Xcode project with XcodeGen and builds the iOS and watchOS apps for the simulator on `macos-latest` only.
+
 Lessons ship empty. Tests assert `listLiveLessons()` is `[]`.

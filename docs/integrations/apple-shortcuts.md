@@ -2,6 +2,8 @@
 
 This is a text recipe. eveq does not ship binary `.shortcut` files.
 
+The native iOS app in `apps/ios` also exposes Go Live, Stop, Switch Camera, and Start Screen Broadcast as App Intents. See [ios-app.md](../ios-app.md). The HTTP recipes below still work without that app.
+
 The Shortcut talks to the hosted eveq app. The stream PC runs eveq-bridge, which long-polls the app. The PC does not need an inbound port.
 
 ## Before you start
