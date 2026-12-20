@@ -8,5 +8,6 @@
 - The bridge binds to localhost by default and never posts to YouTube, X, or other social platforms.
 - Bridge logs redact secret-looking fields.
 - Do not commit `.env.local` or `eveq-bridge.config.json`.
+- The native iOS app stores the control token and platform stream key in Keychain only. The broadcast extension reads the stream key through a Keychain access group, not App Group plain text.
 
 See also [SECURITY.md](../SECURITY.md) and [hardware/index.md](hardware/index.md).
