@@ -4,7 +4,7 @@ OBS Studio is not available on iPhone or iPad. The OBS project says mobile devel
 
 ## Stream with a stream key
 
-[Larix Broadcaster](https://softvelum.com/larix/ios/) and [PRISM Live Studio](https://guide.prismlive.com/mobile/help-and-faq/live-streaming) can publish RTMP/RTMPS to YouTube, Twitch, and custom destinations such as Kick.
+The native eveq app in `apps/ios` can publish the device camera or a ReplayKit screen broadcast. See [ios-app.md](../ios-app.md). [Larix Broadcaster](https://softvelum.com/larix/ios/) and [PRISM Live Studio](https://guide.prismlive.com/mobile/help-and-faq/live-streaming) can also publish RTMP/RTMPS to YouTube, Twitch, and custom destinations such as Kick.
 
 1. Enable live streaming on the destination platform.
 2. Copy the server URL and stream key from that platform’s dashboard.

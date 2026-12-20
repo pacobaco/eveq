@@ -1,0 +1,124 @@
+name: Eveq
+options:
+  createIntermediateGroups: true
+  deploymentTarget:
+    iOS: "16.0"
+    watchOS: "10.0"
+  xcodeVersion: "16.0"
+  defaultConfig: Debug
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1,2"
+    CODE_SIGN_STYLE: Automatic
+packages:
+  HaishinKit:
+    url: https://github.com/HaishinKit/HaishinKit.swift
+    from: 2.3.2
+targets:
+  Eveq:
+    type: application
+    platform: iOS
+    sources:
+      - path: Eveq
+      - path: Shared
+    dependencies:
+      - target: EveqWatch
+        embed: true
+      - target: EveqBroadcast
+        embed: true
+      - package: HaishinKit
+        product: HaishinKit
+      - package: HaishinKit
+        product: RTMPHaishinKit
+      - package: HaishinKit
+        product: SRTHaishinKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eveq.Eveq
+        PRODUCT_NAME: Eveq
+        INFOPLIST_FILE: Eveq/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Eveq/Eveq.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD: false
+        TARGETED_DEVICE_FAMILY: "1,2"
+    info:
+      path: Eveq/Info.plist
+    entitlements:
+      path: Eveq/Eveq.entitlements
+    scheme:
+      testTargets: []
+  EveqBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: Broadcast
+      - path: Shared
+    dependencies:
+      - package: HaishinKit
+        product: HaishinKit
+      - package: HaishinKit
+        product: RTMPHaishinKit
+      - package: HaishinKit
+        product: SRTHaishinKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eveq.Eveq.broadcast
+        PRODUCT_NAME: EveqBroadcast
+        INFOPLIST_FILE: Broadcast/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Broadcast/Broadcast.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SKIP_INSTALL: true
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+    info:
+      path: Broadcast/Info.plist
+    entitlements:
+      path: Broadcast/Broadcast.entitlements
+  EveqWatch:
+    type: application
+    platform: watchOS
+    sources:
+      - path: Watch
+      - path: Shared
+        excludes:
+          - StreamDestination.swift
+    dependencies:
+      - target: EveqWatchWidgets
+        embed: true
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eveq.Eveq.watchkitapp
+        PRODUCT_NAME: EveqWatch
+        INFOPLIST_FILE: Watch/Info.plist
+        CODE_SIGN_ENTITLEMENTS: Watch/Watch.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: false
+        SDKROOT: watchos
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: true
+    info:
+      path: Watch/Info.plist
+    entitlements:
+      path: Watch/Watch.entitlements
+  EveqWatchWidgets:
+    type: app-extension
+    platform: watchOS
+    sources:
+      - path: WatchWidgets
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.eveq.Eveq.watchkitapp.widgets
+        PRODUCT_NAME: EveqWatchWidgets
+        INFOPLIST_FILE: WatchWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: WatchWidgets/Widgets.entitlements
+        GENERATE_INFOPLIST_FILE: false
+        SDKROOT: watchos
+        TARGETED_DEVICE_FAMILY: "4"
+        SKIP_INSTALL: true
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"
+    info:
+      path: WatchWidgets/Info.plist
+    entitlements:
+      path: WatchWidgets/Widgets.entitlements

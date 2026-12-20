@@ -4,6 +4,7 @@ Field mode is for a phone encoder with no OBS PC. eveq marks the session live, p
 
 ## Apps
 
+- The native eveq app can encode the camera or a screen broadcast. Store the stream key in Keychain. See [ios-app.md](../ios-app.md).
 - [Larix Broadcaster](https://softvelum.com/larix/) publishes RTMP/RTMPS. Combine the platform server URL and stream key ([Larix docs](https://softvelum.com/larix/docs/)).
 - [PRISM Live Studio](https://guide.prismlive.com/mobile/help-and-faq/live-streaming) supports platform login or custom RTMP with a stream key from the destination.
 
