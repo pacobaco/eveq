@@ -15,6 +15,7 @@ flowchart TB
 Adapters implement `id`, `configSchema`, `start`, `stop`, and optional `handleAction`. They emit `scene.switch`, `stream.start`, `stream.stop`, `replay.save`, `nowplaying.update`, `alert.goLive`.
 
 - [obs.md](obs.md)
+- [helper.md](helper.md)
 - [midi.md](midi.md)
 - [http.md](http.md)
 - [camera.md](camera.md)

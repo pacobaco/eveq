@@ -4,6 +4,8 @@ FROM node:22-alpine AS deps
 WORKDIR /app
 COPY package.json package-lock.json ./
 COPY packages/eveq/package.json ./packages/eveq/package.json
+COPY packages/eveq-bridge/package.json ./packages/eveq-bridge/package.json
+COPY packages/eveq-helper/package.json ./packages/eveq-helper/package.json
 RUN npm ci
 
 FROM node:22-alpine AS builder

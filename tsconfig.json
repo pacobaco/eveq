@@ -21,9 +21,10 @@
       "eveq/server": ["./packages/eveq/src/server.ts"],
       "eveq/components": ["./packages/eveq/src/components/index.ts"],
       "eveq/brand": ["./packages/eveq/src/brand.ts"],
-      "eveq/embed-origins": ["./packages/eveq/src/server/embed-origins.ts"]
+      "eveq/embed-origins": ["./packages/eveq/src/server/embed-origins.ts"],
+      "eveq/setup": ["./packages/eveq/src/setup.ts"]
     }
   },
   "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
-  "exclude": ["node_modules", "packages/eveq/dist"]
+  "exclude": ["node_modules", "packages/eveq/dist", "packages/eveq-helper"]
 }

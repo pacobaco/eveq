@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>eveq Helper</title>
+    <style>
+      :root { color-scheme: dark; }
+      body { margin: 0; font: 16px/1.45 ui-sans-serif, system-ui, sans-serif; background: #0b0d12; color: #f3f5f8; }
+      main { padding: 24px; display: grid; gap: 14px; }
+      h1 { margin: 0; font-size: 28px; }
+      label { display: grid; gap: 6px; color: #b7c0cc; }
+      input { padding: 12px; border-radius: 12px; border: 1px solid #3d6f78; background: #141820; color: inherit; }
+      button { padding: 12px 16px; border: 0; border-radius: 999px; background: #3d6f78; color: inherit; font-weight: 700; }
+      .muted { color: #b7c0cc; }
+      .row { display: flex; gap: 8px; flex-wrap: wrap; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>eveq Helper</h1>
+      <p class="muted">Pair with your eveq host, detect OBS, and keep the bridge running from the menu bar or tray.</p>
+      <label>eveq URL <input id="baseUrl" placeholder="https://live.example.com" /></label>
+      <label>Pairing code <input id="code" autocomplete="off" /></label>
+      <label>OBS websocket password (optional) <input id="obsPassword" type="password" autocomplete="off" /></label>
+      <label>Screen scene <input id="screenScene" value="Screen" /></label>
+      <label><input id="autoStart" type="checkbox" /> Start at login</label>
+      <div class="row">
+        <button id="pair" type="button">Pair</button>
+        <button id="detect" type="button">Detect OBS</button>
+        <button id="screen" type="button">Create Screen scene</button>
+        <button id="start" type="button">Start bridge</button>
+      </div>
+      <p id="status" class="muted">Not paired.</p>
+    </main>
+    <script>
+      const status = document.getElementById('status');
+      const api = window.eveqHelper;
+      function setStatus(text) { status.textContent = text; }
+      document.getElementById('pair').onclick = async () => {
+        const result = await api.pair({
+          baseUrl: document.getElementById('baseUrl').value,
+          code: document.getElementById('code').value,
+          obsPassword: document.getElementById('obsPassword').value,
+          screenScene: document.getElementById('screenScene').value,
+          autoStart: document.getElementById('autoStart').checked,
+        });
+        document.getElementById('code').value = '';
+        document.getElementById('obsPassword').value = '';
+        setStatus(result.ok ? 'Paired. Secrets are stored locally and not shown.' : result.error);
+      };
+      document.getElementById('detect').onclick = async () => {
+        const result = await api.detectObs();
+        setStatus(result.ok ? ('OBS found. Scenes: ' + (result.scenes || []).join(', ')) : (result.error || 'OBS not found'));
+      };
+      document.getElementById('screen').onclick = async () => {
+        const result = await api.ensureScreenScene(document.getElementById('screenScene').value);
+        setStatus(result.created ? 'Created the Screen scene. Add Display Capture or Window Capture in OBS.' : 'Screen scene is ready or OBS is unavailable.');
+      };
+      document.getElementById('start').onclick = async () => {
+        const result = await api.startBridge();
+        setStatus(result.ok ? 'Bridge started.' : result.error);
+      };
+      api.status().then((info) => {
+        if (info.baseUrl) document.getElementById('baseUrl').value = info.baseUrl;
+        if (info.screenScene) document.getElementById('screenScene').value = info.screenScene;
+        document.getElementById('autoStart').checked = Boolean(info.autoStart);
+        setStatus(info.paired ? 'Paired. Secrets stay hidden.' : 'Not paired.');
+      });
+    </script>
+  </body>
+</html>

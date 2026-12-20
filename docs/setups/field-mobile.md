@@ -37,4 +37,4 @@ PRISM notes that higher resolutions can heat the device during long broadcasts. 
 
 ## eveq field control
 
-See [apple-shortcuts.md](../integrations/apple-shortcuts.md) for **Go Live (Field)** and **End Field Session**.
+See [apple-shortcuts.md](../integrations/apple-shortcuts.md) for **Go Live (Field)** and **End Field Session**. The `/control` home-screen panel can start and stop field mode after you unlock it with the control token.

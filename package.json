@@ -11,7 +11,7 @@
     "build": "npm run build -w eveq && next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit && npm run typecheck -w eveq && npm run typecheck -w eveq-bridge",
+    "typecheck": "tsc --noEmit && npm run typecheck -w eveq && npm run typecheck -w eveq-bridge && npm run typecheck -w eveq-helper",
     "bridge": "npm run start -w eveq-bridge",
     "test": "vitest run"
   },

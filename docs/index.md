@@ -4,6 +4,7 @@
 
 - [getting-started.md](getting-started.md)
 - [configuration.md](configuration.md)
+- [features/screen-cast.md](features/screen-cast.md)
 - [architecture.md](architecture.md)
 - [branding-and-theming.md](branding-and-theming.md)
 - [marketing/positioning.md](marketing/positioning.md)
@@ -33,12 +34,14 @@
 - [features/lessons.md](features/lessons.md)
 - [features/going-live-alerts.md](features/going-live-alerts.md)
 - [features/obs-overlays.md](features/obs-overlays.md)
+- [features/screen-cast.md](features/screen-cast.md)
 - [features/admin.md](features/admin.md)
 - [obs-guide.md](obs-guide.md)
 
 ## Hardware
 
 - [hardware/index.md](hardware/index.md)
+- [hardware/helper.md](hardware/helper.md)
 - [setups/index.md](setups/index.md)
 
 ## Operate

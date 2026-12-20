@@ -2,6 +2,18 @@
 
 eveq-bridge is a Node process. It runs on Apple Silicon and Intel Macs. OBS Studio itself ships separate macOS installers for each architecture ([OBS download](https://obsproject.com/download/)).
 
+## Easy path
+
+1. Deploy eveq and finish `/setup`, including the Screen scene name.
+2. Download the unsigned macOS helper artifact from the GitHub release workflow.
+3. Open the helper from the menu bar, paste the eveq URL and pairing code, and click **Detect OBS**.
+4. In OBS, add a `Screen` scene with **Display Capture** or **Window Capture**. macOS will ask for Screen Recording permission. See [screen-cast.md](../features/screen-cast.md).
+5. On iPhone or iPad, open `/control` in Safari, tap Share, then **Add to Home Screen**.
+
+The release artifacts are unsigned. Gatekeeper may block the first launch; open the app from the Finder context menu if you trust the build. Code signing and notarization are optional later steps if you obtain an Apple Developer certificate; this repo does not include one.
+
+The Node bridge (`npm run bridge`) remains available if you prefer the command line.
+
 ## OBS
 
 1. Install OBS Studio 28 or later. Official macOS builds require macOS 13 or newer.
@@ -50,6 +62,6 @@ The bridge binds to `127.0.0.1` by default.
 
 ## Launch at login
 
-Use a per-user launch agent ([Apple launchd jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)). Save `~/Library/LaunchAgents/com.eveq.bridge.plist` with your paths, then `launchctl load` it. Keep secrets in the plist only if the file is readable by your user alone, or load them from a local env file that is not committed.
+In eveq Helper, enable **Start at login**. For the Node bridge, use a per-user launch agent ([Apple launchd jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatingLaunchdJobs.html)). Save `~/Library/LaunchAgents/com.eveq.bridge.plist` with your paths, then `launchctl load` it. Keep secrets in the plist only if the file is readable by your user alone, or load them from a local env file that is not committed.
 
 See also [windows-pc.md](windows-pc.md) and [docs/hardware/index.md](../hardware/index.md).

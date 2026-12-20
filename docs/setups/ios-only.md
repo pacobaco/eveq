@@ -25,5 +25,6 @@ USB-C iPhone and iPad models can use class-compliant USB audio interfaces. Apple
 - eveq overlays are browser pages meant for OBS Browser Source. A phone encoder cannot host those overlays unless the app itself supports a browser overlay.
 - eveq-bridge needs Node on a computer. It does not run on iOS.
 - The eveq `/live` page can still embed the YouTube, Twitch, or Kick player after the phone is live, once the matching platform env vars are set.
+- Open `/control` in Safari and use **Add to Home Screen** for Go Live (field), Stop, and status. Screen-cast needs OBS on a computer.
 
 See [all-mobile.md](all-mobile.md) for two-phone setups.

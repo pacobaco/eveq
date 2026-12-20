@@ -10,4 +10,6 @@ export { createCameraAdapter } from './adapters/camera';
 export { createHttpAdapter } from './adapters/http';
 export { createLightsAdapter } from './adapters/lights';
 export { createMidiAdapter } from './adapters/midi';
-export { createObsAdapter } from './adapters/obs';
+export { createObsAdapter, classifyCaptureKind } from './adapters/obs';
+export { detectObs } from './obs-detect';
+export { pairWithEveq, testBridgeConnection } from './pairing';

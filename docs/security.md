@@ -1,7 +1,8 @@
 # Security
 
 - Secrets stay server-side: Discord bot token, YouTube API key, archive/admin/overlay/bridge secrets, database URLs, Hue username, OBS websocket password.
-- `/live/admin`, overlays, and `/embed/*` are noindex.
+- `/live/admin`, overlays, `/embed/*`, `/control`, and `/setup` are noindex.
+- `/setup` never writes secrets to disk and does not show secret values after they are generated.
 - Embed iframes default to same origin. Other parents need `EVEQ_EMBED_ALLOWED_ORIGINS`.
 - Public JSON is read-only and uses the same allowlist.
 - Admin and bridge routes 404 when their secrets are unset.

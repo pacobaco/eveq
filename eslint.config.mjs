@@ -7,7 +7,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
-  { ignores: ['.next/**', 'node_modules/**', 'public/**', 'packages/eveq/dist/**'] },
+  { ignores: ['.next/**', 'node_modules/**', 'public/**', 'packages/eveq/dist/**', 'packages/eveq-helper/dist/**', 'packages/eveq-helper/release/**'] },
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
 ];
 

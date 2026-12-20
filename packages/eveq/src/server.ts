@@ -53,6 +53,7 @@ export {
   liveBridgeSecret,
   liveControlToken,
   liveOverlaySecret,
+  livePairingCode,
   presentedSecret,
   secretAuthorized,
   secretMatches,
@@ -102,3 +103,24 @@ export {
   stopFieldSession,
   type FieldSession,
 } from './server/field-session';
+export {
+  goLiveCountdownSeconds,
+  isSwitchTarget,
+  liveSceneNames,
+  resolveSwitchScene,
+  SWITCH_TARGETS,
+  type LiveSceneNames,
+  type SwitchTarget,
+} from './server/scenes';
+export {
+  buildBridgeConfigFile,
+  buildEnvSnippet,
+  emptySetupDraft,
+  isSetupLocked,
+  localConnectionTests,
+  normalizeSetupDraft,
+  readSetupStatus,
+  validateSetupDraft,
+  type SetupDraft,
+  type SetupStatus,
+} from './server/setup';

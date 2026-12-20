@@ -1,8 +1,10 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 
-export const CONTROL_ACTIONS = ['go-live', 'stop', 'save-replay', 'switch-camera'] as const;
+export const CONTROL_ACTIONS = ['go-live', 'stop', 'save-replay', 'switch-camera', 'switch-scene'] as const;
 export type ControlAction = (typeof CONTROL_ACTIONS)[number];
+
+const REPEATABLE_ACTIONS = new Set<ControlAction>(['switch-camera', 'switch-scene']);
 
 export type ControlCommand = {
   id: string;
@@ -106,7 +108,9 @@ export function enqueueControl(
   const key = idempotencyKey(sessionId, action);
   const existingId = data.seen[key];
   const existing = existingId ? data.commands.find((row) => row.id === existingId) : undefined;
-  if (existing && (existing.status === 'queued' || existing.status === 'running' || existing.status === 'done')) {
+  const inFlight = existing && (existing.status === 'queued' || existing.status === 'running');
+  const replayDone = existing && existing.status === 'done' && !REPEATABLE_ACTIONS.has(action);
+  if (existing && (inFlight || replayDone)) {
     return {
       command: existing,
       snapshot: { ...data.snapshot, commandId: existing.id, action, idempotent: true },
