@@ -54,10 +54,12 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
         do {
             try await registerFactories()
             let url = try StreamDestination.publishURL()
-            let built = try await StreamSessionBuilderFactory.shared
+            guard let built = try await StreamSessionBuilderFactory.shared
                 .make(url)
                 .setMode(.publish)
-                .build()
+                .build() else {
+                throw StreamDestinationError.invalidURL
+            }
             session = built
 
             var mixerSettings = await mixer.videoMixerSettings

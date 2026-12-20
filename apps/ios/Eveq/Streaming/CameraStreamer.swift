@@ -73,10 +73,12 @@ final class CameraStreamer: ObservableObject {
             await prepare()
         }
         let url = try StreamDestination.publishURL()
-        let built = try await StreamSessionBuilderFactory.shared
+        guard let built = try await StreamSessionBuilderFactory.shared
             .make(url)
             .setMode(.publish)
-            .build()
+            .build() else {
+            throw StreamDestinationError.invalidURL
+        }
         session = built
 
         var videoSettings = await built.stream.videoSettings

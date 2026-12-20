@@ -72,16 +72,19 @@ enum KeychainStore {
     }
 
     /// Team-prefixed access group so the app and broadcast extension share Keychain items.
+    /// SecTask APIs are macOS-only, so the prefix comes from Info.plist.
     static func resolvedAccessGroup() -> String? {
-        if let prefix = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String, !prefix.isEmpty {
+        guard let raw = Bundle.main.object(forInfoDictionaryKey: "AppIdentifierPrefix") as? String else {
+            return nil
+        }
+        let prefix = raw.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !prefix.isEmpty, !prefix.contains("$") else {
+            return nil
+        }
+        if prefix.hasSuffix(".") {
             return prefix + accessGroupSuffix
         }
-        if let task = SecTaskCreateFromSelf(nil),
-           let groups = SecTaskCopyValueForEntitlement(task, "keychain-access-groups" as CFString, nil) as? [String],
-           let first = groups.first {
-            return first
-        }
-        return nil
+        return prefix + "." + accessGroupSuffix
     }
 }
 
