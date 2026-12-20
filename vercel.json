@@ -1,0 +1,16 @@
+{
+  "framework": "nextjs",
+  "buildCommand": "npm run build",
+  "devCommand": "npm run dev",
+  "installCommand": "npm install",
+  "crons": [
+    {
+      "path": "/api/live/archive",
+      "schedule": "0 4 * * *"
+    },
+    {
+      "path": "/api/live/going-live",
+      "schedule": "*/15 * * * *"
+    }
+  ]
+}
