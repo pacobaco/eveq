@@ -1,0 +1,7 @@
+node_modules
+.next
+.git
+.env*.local
+data/live-sessions.json
+data/live-setlists.json
+data/live-extras.json

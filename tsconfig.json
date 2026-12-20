@@ -1,0 +1,33 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "allowJs": false,
+    "skipLibCheck": true,
+    "strict": true,
+    "noEmit": true,
+    "esModuleInterop": true,
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "isolatedModules": true,
+    "jsx": "preserve",
+    "incremental": true,
+    "plugins": [{ "name": "next" }],
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"],
+      "@/lib/live/*": ["./packages/live-sessions/src/lib/*"],
+      "@/components/LiveAdminPanel": ["./packages/live-sessions/src/components/LiveAdminPanel.tsx"],
+      "@/components/LiveChat": ["./packages/live-sessions/src/components/LiveChat.tsx"],
+      "@/components/LiveCountdown": ["./packages/live-sessions/src/components/LiveCountdown.tsx"],
+      "@/components/LivePlayer": ["./packages/live-sessions/src/components/LivePlayer.tsx"],
+      "@/components/NowPlayingOverlay": ["./packages/live-sessions/src/components/NowPlayingOverlay.tsx"],
+      "@/components/GearOverlay": ["./packages/live-sessions/src/components/GearOverlay.tsx"],
+      "@/components/OverlayPoll": ["./packages/live-sessions/src/components/OverlayPoll.tsx"],
+      "@/components/OverlayShell": ["./packages/live-sessions/src/components/OverlayShell.tsx"]
+    }
+  },
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "riff-from-session-date",
+  "title": "Title of the riff",
+  "sessionDate": "YYYY-MM-DD",
+  "key": "E minor",
+  "bpm": 92,
+  "tab": "e|-----------------|\nB|-----------------|\nG|-----------------|\nD|-----------------|\nA|-----------------|\nE|-----------------|",
+  "notes": "What the riff is doing, and how to practice it.",
+  "gear": "Guitar → pedal → amp"
+}

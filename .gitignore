@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env*.local
+tsconfig.tsbuildinfo
+packages/live-sessions/tsconfig.tsbuildinfo
+data/live-sessions.json
+data/live-setlists.json
+data/live-extras.json
