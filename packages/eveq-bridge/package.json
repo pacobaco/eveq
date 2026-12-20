@@ -1,0 +1,26 @@
+{
+  "name": "eveq-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local eveq hardware bridge: OBS, MIDI, HTTP, camera stub, Hue lights",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "bin": {
+    "eveq-bridge": "./src/cli.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "tsx src/cli.ts"
+  },
+  "dependencies": {
+    "easymidi": "^3.1.2",
+    "obs-websocket-js": "^5.0.6"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

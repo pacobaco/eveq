@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --eveq-bg: #0b0d12;
+  --eveq-panel: #141820;
+  --eveq-panel-2: #1b212c;
+  --eveq-ink: #f3f5f8;
+  --eveq-muted: #b7c0cc;
+  --eveq-accent: #7dd3c7;
+  --eveq-accent-2: #3d6f78;
+  --eveq-accent-3: #1f3d48;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 16% 0%, color-mix(in srgb, var(--eveq-accent-2) 28%, transparent), transparent 42%),
+    radial-gradient(ellipse at 92% 6%, color-mix(in srgb, var(--eveq-accent-3) 22%, transparent), transparent 34%),
+    linear-gradient(180deg, var(--eveq-bg) 0%, var(--eveq-panel) 50%, var(--eveq-bg) 100%);
+  color: var(--eveq-ink);
+}
+a { color: inherit; text-decoration: none; }
+
+:focus-visible {
+  outline: 2px solid var(--eveq-accent);
+  outline-offset: 3px;
+}
+
+.panel {
+  border: 1px solid color-mix(in srgb, var(--eveq-accent) 24%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--eveq-panel) 94%, transparent), color-mix(in srgb, var(--eveq-bg) 90%, transparent));
+  border-radius: 1.5rem;
+}
+
+.field {
+  width: 100%;
+  border: 1px solid color-mix(in srgb, var(--eveq-accent) 22%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--eveq-bg) 45%, transparent);
+  padding: 0.9rem 1rem;
+  color: var(--eveq-ink);
+}
+.field:focus {
+  border-color: color-mix(in srgb, var(--eveq-accent) 85%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--eveq-accent) 16%, transparent);
+  outline: 2px solid var(--eveq-accent);
+  outline-offset: 2px;
+}
+
+.border-white\/10 { border-color: color-mix(in srgb, var(--eveq-accent) 18%, transparent); }
+
+.overlay-body {
+  background: transparent !important;
+  min-height: 100vh;
+}
+.font-overlay { font-family: var(--font-overlay), var(--font-display), Georgia, serif; }
+.font-serif { font-weight: 560; }
+h1, h2 { text-wrap: balance; }
+
+.bg-gradient-to-r.shadow-glow {
+  background-image: linear-gradient(100deg, var(--eveq-accent-2), var(--eveq-accent-3));
+  color: var(--eveq-ink);
+}
+
+.embed-body {
+  background: var(--eveq-bg);
+  min-height: 100%;
+}

@@ -1,0 +1,11 @@
+{
+  "notes": {
+    "60": { "type": "scene.switch", "payload": { "scene": "Guitar close" } },
+    "61": { "type": "replay.save" },
+    "62": { "type": "alert.goLive" }
+  },
+  "cc": {
+    "64": { "type": "stream.start" },
+    "65": { "type": "stream.stop" }
+  }
+}
