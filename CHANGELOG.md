@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Add the rad rebel launch kit: Own your stage positioning, zine landing page, powered-by badge, and community post drafts.
+- Drop the retired `macos-13` CI runner. `macos-latest` stays.
+
 ## 0.1.0
 
 - Extract the live-sessions module into standalone eveq.

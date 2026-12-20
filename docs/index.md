@@ -6,6 +6,8 @@
 - [configuration.md](configuration.md)
 - [architecture.md](architecture.md)
 - [branding-and-theming.md](branding-and-theming.md)
+- [marketing/positioning.md](marketing/positioning.md)
+- [marketing/posts/](marketing/posts/)
 
 ## Deploy
 

@@ -1,12 +1,23 @@
 import { tokensMatch } from './tokens';
 
 const ENABLED = new Set(['1', 'true', 'yes', 'on']);
+const DISABLED = new Set(['0', 'false', 'no', 'off']);
 
 type Env = Record<string, string | undefined>;
 
 /** Daily live sessions. Off unless LIVE_SESSIONS_ENABLED is explicitly on. */
 export function isLiveSessionsEnabled(env: Env = process.env as Env): boolean {
   return ENABLED.has(String(env.LIVE_SESSIONS_ENABLED ?? '').trim().toLowerCase());
+}
+
+/**
+ * "powered by eveq" badge on overlays and the site footer.
+ * On unless EVEQ_POWERED_BY_BADGE is explicitly off.
+ */
+export function isPoweredByBadgeEnabled(env: Env = process.env as Env): boolean {
+  const raw = String(env.EVEQ_POWERED_BY_BADGE ?? '').trim().toLowerCase();
+  if (!raw) return true;
+  return !DISABLED.has(raw);
 }
 
 export function liveArchiveSecret(env: Env = process.env as Env): string {

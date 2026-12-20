@@ -47,6 +47,7 @@ export {
 export {
   archiveAuthorized,
   isLiveSessionsEnabled,
+  isPoweredByBadgeEnabled,
   liveAdminSecret,
   liveArchiveSecret,
   liveBridgeSecret,

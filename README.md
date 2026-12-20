@@ -4,6 +4,8 @@ eveq is a standalone, embeddable live-sessions app: player, Discord chat, archiv
 
 The live feature stays off until `LIVE_SESSIONS_ENABLED` is set. Missing stream, chat, tip, or storage settings degrade instead of crashing the build.
 
+The home page is the Own your stage launch kit. Positioning lives in [docs/marketing/positioning.md](docs/marketing/positioning.md). Community drafts in [docs/marketing/posts/](docs/marketing/posts/) are copy-ready for the owner to post himself.
+
 ## Quick start
 
 ```bash
@@ -35,7 +37,7 @@ Johnny Babylon is the example brand. Copy values from `config/brand.example.env`
 
 Placeholders only. Capture these after you deploy; this repo does not ship sample sessions or invented stats.
 
-- `[screenshot: home, live sessions off]`
+- `[screenshot: home, Own your stage zine landing, live embed dark]`
 - `[screenshot: /live countdown, unconfigured player]`
 - `[screenshot: /live during the scheduled window]`
 - `[screenshot: /live/archive empty state]`

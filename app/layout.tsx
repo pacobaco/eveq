@@ -8,6 +8,8 @@ import { brandCssVars, readBrand } from 'eveq/brand';
 import { isLiveOverlayPath } from 'eveq/server';
 import { visibleNav } from '@/lib/nav';
 import { isLiveSessionsEnabled } from 'eveq/server';
+import { PoweredByBadge } from '@/lib/PoweredByBadge';
+import { LAUNCH_HEADLINE, LAUNCH_LEDE } from '@/lib/launch';
 
 const sans = Source_Sans_3({
   subsets: ['latin', 'latin-ext'],
@@ -44,10 +46,10 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(brand.url),
     applicationName: 'eveq',
     title: {
-      default: brand.title || 'eveq',
+      default: `${LAUNCH_HEADLINE} · eveq`,
       template: `%s | ${brand.name}`,
     },
-    description: brand.description,
+    description: LAUNCH_LEDE,
   };
 }
 
@@ -63,6 +65,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const pathname = headerList.get('x-pathname') || headerList.get('next-url') || '';
   const overlay = isLiveOverlayPath(pathname);
   const embed = pathname.startsWith('/embed');
+  const home = pathname === '/';
   const displayVar = brand.theme.displayFont === 'cinzel' ? cinzel.variable : serif.variable;
   const vars = {
     ...brandCssVars(brand.theme),
@@ -75,6 +78,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <html lang="en" className={`${cinzel.variable} ${serif.variable}`} style={vars}>
         <body className="overlay-body m-0 bg-transparent text-eveq-accent antialiased" style={{ background: 'transparent' }}>
           {children}
+          <PoweredByBadge variant="overlay" />
           <Analytics />
         </body>
       </html>
@@ -96,24 +100,33 @@ export default async function RootLayout({ children }: { children: React.ReactNo
 
   return (
     <html lang="en" className={`${sans.variable} ${displayVar} ${mono.variable} ${cinzel.variable}`} style={vars}>
-      <body className="min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased">
-        <header className="border-b border-white/10">
+      <body
+        className={
+          home
+            ? 'zine-home min-h-screen font-sans antialiased'
+            : 'min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased'
+        }
+      >
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <header className={home ? 'zine-header' : 'border-b border-white/10'}>
           <div className="mx-auto flex w-[min(1180px,92vw)] items-center justify-between py-4">
-            <Link href="/" className="font-serif text-xl tracking-[-.04em]">
-              {brand.name}
+            <Link href="/" className={home ? 'zine-brand' : 'font-serif text-xl tracking-[-.04em]'}>
+              {home ? 'eveq' : brand.name}
             </Link>
-            <nav className="flex gap-4 text-sm text-eveq-muted">
+            <nav className={home ? 'zine-nav' : 'flex gap-4 text-sm text-eveq-muted'} aria-label="Primary">
               {nav.map((item) => (
-                <Link key={item.href} href={item.href} className="hover:text-eveq-ink">
+                <Link key={item.href} href={item.href} className={home ? 'zine-nav-link' : 'hover:text-eveq-ink'}>
                   {item.label}
                 </Link>
               ))}
             </nav>
           </div>
         </header>
-        {children}
-        <footer className="mt-16 pb-8">
-          <div className="mx-auto w-[min(1000px,92vw)] text-sm text-eveq-muted">
+        <div id="main">{children}</div>
+        <footer className={home ? 'zine-footer' : 'mt-16 pb-8'}>
+          <div className={home ? 'zine-footer-inner' : 'mx-auto w-[min(1000px,92vw)] text-sm text-eveq-muted'}>
             <p>
               eveq live sessions
               {brand.url ? (
@@ -125,6 +138,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
                 </>
               ) : null}
             </p>
+            <PoweredByBadge variant="footer" />
           </div>
         </footer>
         <Analytics />

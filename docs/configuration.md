@@ -17,6 +17,7 @@ Example values below are labeled examples, not production data.
 | `EVEQ_STUDIO_VAULT_URL` | Lesson detail outbound link | optional | empty, link hidden | `https://www.johnnybabylon.com/studio` | public |
 | `EVEQ_EMBED_ALLOWED_ORIGINS` | Comma-separated iframe and CORS allowlist | optional | same origin only | `https://www.johnnybabylon.com,https://johnnybabylon.com` | public |
 | `NEXT_PUBLIC_SITE_URL` | Fallback public origin | optional | unused if `EVEQ_BRAND_URL` is set | `https://www.johnnybabylon.com` | public |
+| `EVEQ_POWERED_BY_BADGE` | Show the "powered by eveq" badge on overlays and the site footer | optional | on | `false` | public |
 
 Hosted preview domains are ignored in public copy.
 
