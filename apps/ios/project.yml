@@ -11,6 +11,9 @@ settings:
     SWIFT_VERSION: "5.0"
     TARGETED_DEVICE_FAMILY: "1,2"
     CODE_SIGN_STYLE: Automatic
+    # HaishinKit's libsrt xcframework has no x86_64 simulator slice.
+    EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+    EXCLUDED_ARCHS[sdk=watchsimulator*]: x86_64
 packages:
   HaishinKit:
     url: https://github.com/HaishinKit/HaishinKit.swift

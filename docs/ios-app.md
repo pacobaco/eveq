@@ -42,7 +42,7 @@ In Xcode:
 3. Keep the App Group `group.com.eveq.ios` and the Keychain group `com.eveq.ios.shared` enabled on the app and the broadcast extension.
 4. Run on an iPhone or iPad simulator for UI, or on a physical device for camera, microphone, and screen broadcast.
 
-Continuous integration builds the same project for the iOS Simulator and watchOS Simulator on `macos-latest`.
+Continuous integration builds the same project for the iOS Simulator and watchOS Simulator on `macos-latest`. Those simulator builds target arm64 because HaishinKit’s libsrt binary does not ship an x86_64 simulator slice.
 
 Simulator builds do not exercise the camera, microphone, ReplayKit picker, or a real RTMP/SRT ingest.
 
