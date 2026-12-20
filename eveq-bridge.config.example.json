@@ -4,7 +4,8 @@
   "eveqBaseUrl": "http://127.0.0.1:3000",
   "adapters": {
     "obs": {
-      "url": "ws://127.0.0.1:4455"
+      "url": "ws://127.0.0.1:4455",
+      "screenScene": "Screen"
     },
     "midi": {
       "mappingPath": "./config/midi-mapping.example.json",

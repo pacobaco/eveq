@@ -29,6 +29,7 @@ Phones encoding live video get warm and drain quickly. Keep them on power, out o
 - `/live` can still show the platform player if the channel or video id is configured.
 - OBS overlays and eveq-bridge need a computer.
 - Discord chat on `/live` still works from the eveq host; the phone encoder does not replace that page.
+- `/control` can be installed on the Home Screen for field Go Live and Stop. The Screen button needs an OBS Screen scene on a computer.
 
 ## Sources
 

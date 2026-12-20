@@ -2,6 +2,18 @@
 
 This is the primary eveq-bridge host. OBS, MIDI, Stream Deck HTTP buttons, and the local Hue bridge all run on the same PC as the encoder.
 
+## Easy path
+
+1. Deploy eveq and finish `/setup`, including the Screen scene name.
+2. Download the unsigned Windows helper artifact from the GitHub release workflow (`eveq Helper` portable or installer).
+3. Open the helper, paste the eveq URL and pairing code, optionally paste the OBS websocket password, and click **Detect OBS**.
+4. In OBS, add a `Screen` scene with **Display Capture** or **Window Capture**. See [screen-cast.md](../features/screen-cast.md).
+5. On a phone, open `/control` and use the browser menu to install or add to Home Screen.
+
+The release artifacts are unsigned. Windows SmartScreen may warn on first launch. Code signing is an optional later step if you obtain a certificate; this repo does not include one.
+
+The Node bridge (`npm run bridge`) remains available if you prefer the command line.
+
 ## OBS
 
 1. Install OBS Studio for Windows 10 or 11 ([OBS download](https://obsproject.com/download/)).
@@ -20,7 +32,7 @@ This is the primary eveq-bridge host. OBS, MIDI, Stream Deck HTTP buttons, and t
 
 Install any vendor driver the controller requires. The MIDI adapter uses `easymidi`. If the native module cannot load, the adapter logs that no device is open.
 
-Map notes and CC values in a JSON file. See `config/midi-mapping.example.json`.
+Map notes and CC values in a JSON file. See `config/midi-mapping.example.json`. Note `63` in the example cuts to the `Screen` scene.
 
 ## Bridge
 
@@ -36,6 +48,6 @@ Keep the HTTP adapter on `127.0.0.1`. Stream Deck **Website** or **API request**
 
 ## Launch at login
 
-Use Task Scheduler: trigger **At log on**, action `npm run bridge` in the eveq checkout, start in that folder. Store secrets in the task environment or a local `.env` that is gitignored.
+In eveq Helper, enable **Start at login**. For the Node bridge, use Task Scheduler: trigger **At log on**, action `npm run bridge` in the eveq checkout, start in that folder. Store secrets in the task environment or a local `.env` that is gitignored.
 
 See [mac.md](mac.md) for the Mac equivalent.

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { isLiveSessionsEnabled } from 'eveq/server';
+import { isLiveSessionsEnabled, isSetupLocked, liveControlToken } from 'eveq/server';
 import { readBrand } from 'eveq/brand';
 import { LandingEmbed } from '@/lib/LandingEmbed';
 import {
@@ -91,6 +91,21 @@ export default function HomePage() {
         </ul>
         <p className="zine-copy mt-4">
           Features stay off or degrade until their environment variables are set. Nothing here auto-posts to YouTube or X.
+        </p>
+        <p className="zine-copy mt-4">
+          {liveOn && liveControlToken() ? (
+            <>
+              <Link href="/control" className="zine-link">
+                Open control
+              </Link>
+              {' · '}
+            </>
+          ) : null}
+          {!isSetupLocked() ? (
+            <Link href="/setup" className="zine-link">
+              First-launch setup
+            </Link>
+          ) : null}
         </p>
       </section>
     </main>

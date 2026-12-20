@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
     rules: {
       userAgent: '*',
       allow: '/',
-      disallow: ['/api/', '/live/overlay', '/live/admin', '/embed/'],
+      disallow: ['/api/', '/live/overlay', '/live/admin', '/embed/', '/control', '/setup'],
     },
     sitemap: new URL('/sitemap.xml', publicSiteUrl()).toString(),
   };

@@ -50,6 +50,11 @@ export function liveControlToken(env: Env = process.env as Env): string {
   return env.EVEQ_CONTROL_TOKEN?.trim() || '';
 }
 
+/** Short pairing code for the computer helper. Empty keeps /api/live/bridge/pair closed. */
+export function livePairingCode(env: Env = process.env as Env): string {
+  return env.EVEQ_PAIRING_CODE?.trim() || '';
+}
+
 export function secretAuthorized(header: string | null, expected: string): boolean {
   return archiveAuthorized(header, expected);
 }

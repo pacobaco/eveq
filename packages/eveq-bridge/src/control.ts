@@ -1,7 +1,7 @@
 import { getAdapter } from './registry';
 import { safeLog } from './redact';
 
-export type ControlAction = 'go-live' | 'stop' | 'save-replay' | 'switch-camera';
+export type ControlAction = 'go-live' | 'stop' | 'save-replay' | 'switch-camera' | 'switch-scene';
 
 export type QueuedCommand = {
   id: string;
@@ -21,6 +21,7 @@ export type SceneNames = {
   main: string;
   ending: string;
   camera: string;
+  screen: string;
 };
 
 export function readSceneNames(env: Record<string, string | undefined> = process.env): SceneNames {
@@ -29,6 +30,7 @@ export function readSceneNames(env: Record<string, string | undefined> = process
     main: env.EVEQ_SCENE_MAIN?.trim() || 'Main',
     ending: env.EVEQ_SCENE_ENDING?.trim() || 'Ending',
     camera: env.EVEQ_SCENE_CAMERA?.trim() || 'Main',
+    screen: env.EVEQ_SCENE_SCREEN?.trim() || 'Screen',
   };
 }
 
@@ -81,7 +83,8 @@ export async function executeControlCommand(
       await obsAction('replay.save');
       return { ok: true, state: 'live', scene: await currentScene() };
     }
-    const scene = command.scene || scenes.camera;
+    const fallback = command.action === 'switch-scene' ? scenes.screen : scenes.camera;
+    const scene = command.scene || fallback;
     await obsAction('scene.switch', { scene });
     return { ok: true, state: 'live', scene: (await currentScene()) || scene };
   } catch (err) {

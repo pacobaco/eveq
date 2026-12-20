@@ -66,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const overlay = isLiveOverlayPath(pathname);
   const embed = pathname.startsWith('/embed');
   const home = pathname === '/';
+  const appShell = pathname.startsWith('/control') || pathname.startsWith('/setup');
   const displayVar = brand.theme.displayFont === 'cinzel' ? cinzel.variable : serif.variable;
   const vars = {
     ...brandCssVars(brand.theme),
@@ -89,6 +90,17 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     return (
       <html lang="en" className={`${sans.variable} ${displayVar} ${mono.variable} ${cinzel.variable}`} style={vars}>
         <body className="embed-body min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased">
+          {children}
+          <Analytics />
+        </body>
+      </html>
+    );
+  }
+
+  if (appShell) {
+    return (
+      <html lang="en" className={`${sans.variable} ${displayVar} ${mono.variable} ${cinzel.variable}`} style={vars}>
+        <body className="min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased">
           {children}
           <Analytics />
         </body>

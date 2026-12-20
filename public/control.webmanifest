@@ -1,0 +1,15 @@
+{
+  "name": "eveq Control",
+  "short_name": "eveq",
+  "description": "Home-screen live control for eveq: Go Live, Stop, Switch Camera, Screen, Save Replay.",
+  "start_url": "/control",
+  "scope": "/control",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
+  "icons": [
+    { "src": "/icons/eveq-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/eveq-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

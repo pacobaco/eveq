@@ -49,6 +49,11 @@ describe('MIDI mapping', () => {
     expect(mapMidiMessage(mapping, { kind: 'cc', number: 64, value: 127 })).toEqual({ type: 'replay.save', payload: undefined });
     expect(mapMidiMessage(mapping, { kind: 'noteoff', number: 60, value: 0 })).toBeNull();
     expect(mapMidiMessage(mapping, { kind: 'noteon', number: 61, value: 127 })).toBeNull();
+    const screen = parseMidiMapping({ notes: { '63': { type: 'scene.switch', payload: { scene: 'Screen' } } } });
+    expect(mapMidiMessage(screen, { kind: 'noteon', number: 63, value: 127 })).toEqual({
+      type: 'scene.switch',
+      payload: { scene: 'Screen' },
+    });
   });
 });
 

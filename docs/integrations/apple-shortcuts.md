@@ -40,7 +40,9 @@ Duplicate the shortcut.
 - Stop URL: `https://live.example.com/api/control/stop`
 - Save Replay URL: `https://live.example.com/api/control/save-replay`
 - Switch camera URL: `https://live.example.com/api/control/switch-camera`  
-  Optional JSON body: `{ "scene": "Guitar close" }`
+  Optional JSON body: `{ "scene": "Guitar close" }` or `{ "target": "camera" }`
+- Screen URL: `https://live.example.com/api/control/switch-scene`  
+  JSON body: `{ "target": "screen" }`
 
 Stop calls StopStream and switches to the Ending scene when that scene exists.
 

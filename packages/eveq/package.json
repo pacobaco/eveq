@@ -11,7 +11,8 @@
     "./server": "./src/server.ts",
     "./components": "./src/components/index.ts",
     "./brand": "./src/brand.ts",
-    "./embed-origins": "./src/server/embed-origins.ts"
+    "./embed-origins": "./src/server/embed-origins.ts",
+    "./setup": "./src/setup.ts"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json --noEmit",

@@ -37,9 +37,11 @@ GET is public while live is on. POST needs the overlay secret.
 
 Auth: admin secret. Sets an httpOnly cookie on POST.
 
-## POST /api/control/{go-live\|stop\|save-replay\|switch-camera}
+## POST /api/control/{go-live\|stop\|save-replay\|switch-camera\|switch-scene}
 
-Auth: Bearer `EVEQ_CONTROL_TOKEN`. Rate-limited. Idempotent per session and action.
+Auth: Bearer `EVEQ_CONTROL_TOKEN` or the `/control` httpOnly cookie. Rate-limited. Go Live, Stop, and Save Replay are idempotent per session and action. Camera and Screen switches can be repeated.
+
+`switch-camera` and `switch-scene` accept `{ "target": "camera" | "screen" }` or `{ "scene": "Screen" }`. `target: "screen"` uses `EVEQ_SCENE_SCREEN`.
 
 ```bash
 curl -X POST http://localhost:3000/api/control/go-live \
@@ -58,7 +60,19 @@ Same auth. Marks the field session ended.
 
 ## GET /api/control/status
 
-Auth: Bearer `EVEQ_CONTROL_TOKEN`. Returns `{ ok, state, scene }`.
+Auth: Bearer `EVEQ_CONTROL_TOKEN` or the control cookie. Returns `{ ok, state, scene, countdownSeconds, scenes }`.
+
+## POST /api/control/session
+
+Body: `{ "token": "…" }`. Sets an httpOnly cookie when the token matches. The token is not returned.
+
+## GET /api/setup/status
+
+Public flags for the setup wizard. Never returns secret values.
+
+## POST /api/live/bridge/pair
+
+Body: `{ "code": "…" }`. Closed unless `EVEQ_PAIRING_CODE` and `EVEQ_BRIDGE_SECRET` are set. Returns the bridge secret only to the helper after a matching code.
 
 ## GET/POST /api/live/bridge/commands
 
