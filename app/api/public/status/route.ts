@@ -1,31 +1,32 @@
-import { publicApiGuard, publicJson, publicOptions } from "@/lib/public-api";
-import { readLiveBrand } from "@/lib/live/brand";
-import { discordChatConfigured, readLiveConfig, streamConfigured } from "@/lib/live/config";
-import { isSessionLive, nextSessionStart, todayWindow } from "@/lib/live/schedule";
+import { NextResponse } from 'next/server';
+import {
+  discordChatConfigured,
+  isLiveSessionsEnabled,
+  isSessionLive,
+  readLiveConfig,
+  streamConfigured,
+} from 'eveq/server';
+import { readBrand } from 'eveq/brand';
 
-export const runtime = "nodejs";
-export const dynamic = "force-dynamic";
+export const runtime = 'nodejs';
+export const dynamic = 'force-dynamic';
 
-export async function OPTIONS(req: Request) {
-  return publicOptions(req);
-}
-
-export async function GET(req: Request) {
-  const blocked = publicApiGuard(req);
-  if (blocked) return blocked;
-  const brand = readLiveBrand();
+/** Read-only public status. CORS is applied in middleware from the embed allowlist. */
+export async function GET() {
+  if (!isLiveSessionsEnabled()) {
+    return NextResponse.json({ success: false, error: 'Not found.' }, { status: 404 });
+  }
   const config = readLiveConfig();
-  const now = new Date();
-  return publicJson(req, {
+  const brand = readBrand();
+  const live = isSessionLive(config);
+  return NextResponse.json({
     success: true,
     enabled: true,
-    live: isSessionLive(config, now),
-    sessionId: todayWindow(config, now).id,
-    nextStart: nextSessionStart(config, now).toISOString(),
-    platform: config.platform,
-    title: config.title,
+    live,
     brand: brand.name,
+    title: config.title,
     streamConfigured: streamConfigured(config),
     chatConfigured: discordChatConfigured(config),
+    platform: config.platform,
   });
 }

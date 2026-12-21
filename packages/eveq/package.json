@@ -1,0 +1,36 @@
+{
+  "name": "eveq",
+  "version": "0.1.0",
+  "private": true,
+  "description": "eveq live sessions: React components and server helpers",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./components": "./src/components/index.ts",
+    "./brand": "./src/brand.ts",
+    "./embed-origins": "./src/server/embed-origins.ts",
+    "./setup": "./src/setup.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "next": "^15.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "dependencies": {
+    "hls.js": "^1.5.20",
+    "pg": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/pg": "^8.23.1",
+    "@types/react": "^19.0.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,8 +1,5 @@
+import { announceGoingLive, goingLiveCopy, readLiveConfig, isLiveSessionsEnabled, liveAdminSecret, presentedSecret, secretMatches, isSessionLive, todayWindow } from 'eveq/server';
 import { NextResponse } from 'next/server';
-import { announceGoingLive, goingLiveCopy } from '@/lib/live/going-live';
-import { readLiveConfig } from '@/lib/live/config';
-import { isLiveSessionsEnabled, liveAdminSecret, presentedSecret, secretMatches } from '@/lib/live/flags';
-import { isSessionLive, todayWindow } from '@/lib/live/schedule';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

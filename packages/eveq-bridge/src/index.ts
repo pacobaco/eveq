@@ -1,0 +1,15 @@
+export { bearerToken, localAuthorized, tokensMatch } from './auth';
+export { loadBridgeConfig, type BridgeConfig } from './config';
+export { postBridgeEvent } from './client';
+export { mapMidiMessage, parseMidiMapping } from './mapping';
+export { clearAdapters, getAdapter, listAdapters, registerAdapter, validateAdapterConfig } from './registry';
+export { redactSecrets, safeLog } from './redact';
+export { registerBuiltinAdapters, startBridge, stopBridge } from './runtime';
+export type { BridgeAction, BridgeAdapter, BridgeEvent, MidiMapping } from './types';
+export { createCameraAdapter } from './adapters/camera';
+export { createHttpAdapter } from './adapters/http';
+export { createLightsAdapter } from './adapters/lights';
+export { createMidiAdapter } from './adapters/midi';
+export { createObsAdapter, classifyCaptureKind } from './adapters/obs';
+export { detectObs } from './obs-detect';
+export { pairWithEveq, testBridgeConnection } from './pairing';

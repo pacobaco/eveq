@@ -1,6 +1,5 @@
+import { archiveLiveSession, archiveAuthorized, isLiveSessionsEnabled, liveArchiveSecret } from 'eveq/server';
 import { NextResponse } from 'next/server';
-import { archiveLiveSession } from '@/lib/live/archive';
-import { archiveAuthorized, isLiveSessionsEnabled, liveArchiveSecret } from '@/lib/live/flags';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

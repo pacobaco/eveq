@@ -7,22 +7,44 @@ import { GET as chatGet } from '@/app/api/live/chat/route';
 import { POST as goingLivePost } from '@/app/api/live/going-live/route';
 import { POST as overlayPost } from '@/app/api/live/overlay/route';
 import { POST as setlistPost } from '@/app/api/live/setlist/route';
-import { archiveLiveSession } from '@/lib/live/archive';
-import { clearChatCache } from '@/lib/live/chat-cache';
-import { discordChatConfigured, discordJoinUrl, readLiveConfig, streamConfigured } from '@/lib/live/config';
-import { dailyThreadName, sanitizeChatMessage } from '@/lib/live/discord';
-import { liveEmbed } from '@/lib/live/embed';
-import { memoryExtrasStore } from '@/lib/live/extras-store';
-import { archiveAuthorized, isLiveSessionsEnabled } from '@/lib/live/flags';
-import { announceGoingLive, goingLiveCopy } from '@/lib/live/going-live';
-import { listLiveLessons } from '@/lib/live/lessons';
-import { mergeOverlay, parseOverlayInput } from '@/lib/live/overlay';
-import { isSessionLive, nextSessionStart, sessionToArchive, todayWindow, zonedLocalToUtc } from '@/lib/live/schedule';
-import { parseSetList } from '@/lib/live/setlist';
-import { fileLiveStore, memoryLiveStore } from '@/lib/live/store';
-import { visibleNav } from '@/lib/site';
+import { GET as publicStatusGet } from '@/app/api/public/status/route';
+import { GET as publicScheduleGet } from '@/app/api/public/schedule/route';
+import { GET as publicArchiveGet } from '@/app/api/public/archive/route';
+import {
+  announceGoingLive,
+  archiveAuthorized,
+  archiveLiveSession,
+  clearChatCache,
+  dailyThreadName,
+  discordChatConfigured,
+  discordJoinUrl,
+  embedAllowedOrigins,
+  fileLiveStore,
+  goingLiveCopy,
+  isLiveSessionsEnabled,
+  isSessionLive,
+  listLiveLessons,
+  getStreamProvider,
+  liveEmbed,
+  resolveLiveEmbed,
+  memoryExtrasStore,
+  memoryLiveStore,
+  mergeOverlay,
+  nextSessionStart,
+  originAllowed,
+  parseOverlayInput,
+  parseSetList,
+  readLiveConfig,
+  sanitizeChatMessage,
+  sessionToArchive,
+  streamConfigured,
+  todayWindow,
+  zonedLocalToUtc,
+} from 'eveq/server';
+import { readBrand } from 'eveq/brand';
+import { visibleNav } from '@/lib/nav';
 
-const dir = mkdtempSync(path.join(tmpdir(), 'jb-live-'));
+const dir = mkdtempSync(path.join(tmpdir(), 'eveq-live-'));
 
 beforeEach(() => {
   vi.unstubAllEnvs();
@@ -42,6 +64,9 @@ beforeEach(() => {
   vi.stubEnv('LIVE_OVERLAY_SECRET', '');
   vi.stubEnv('LIVE_EXTRAS_PATH', path.join(dir, `extras-${Date.now()}-${Math.random()}.json`));
   vi.stubEnv('YOUTUBE_API_KEY', '');
+  vi.stubEnv('EVEQ_BRAND_URL', '');
+  vi.stubEnv('EVEQ_EMBED_ALLOWED_ORIGINS', '');
+  vi.stubEnv('NEXT_PUBLIC_SITE_URL', '');
   clearChatCache();
   vi.spyOn(console, 'error').mockImplementation(() => {});
   vi.spyOn(console, 'info').mockImplementation(() => {});
@@ -118,12 +143,80 @@ describe('live schedule and embeds', () => {
     const twitch = liveEmbed(
       readLiveConfig({
         LIVE_STREAM_PLATFORM: 'twitch',
-        LIVE_TWITCH_CHANNEL: 'johnnybabylon',
+        LIVE_TWITCH_CHANNEL: 'examplechannel',
         NEXT_PUBLIC_SITE_URL: 'https://www.johnnybabylon.com',
       }),
     );
-    expect(twitch?.src).toContain('https://player.twitch.tv/?channel=johnnybabylon');
+    expect(twitch?.src).toContain('https://player.twitch.tv/?channel=examplechannel');
     expect(twitch?.src).toContain('parent=www.johnnybabylon.com');
+  });
+});
+
+describe('stream providers', () => {
+  it('selects youtube by default and accepts kick, owncast, and hls', () => {
+    expect(readLiveConfig({}).platform).toBe('youtube');
+    expect(readLiveConfig({ LIVE_STREAM_PLATFORM: 'kick' }).platform).toBe('kick');
+    expect(readLiveConfig({ LIVE_STREAM_PLATFORM: 'owncast' }).platform).toBe('owncast');
+    expect(readLiveConfig({ LIVE_STREAM_PLATFORM: 'hls' }).platform).toBe('hls');
+    expect(readLiveConfig({ LIVE_STREAM_PLATFORM: 'unknown' }).platform).toBe('youtube');
+    expect(getStreamProvider('kick').id).toBe('kick');
+  });
+
+  it('builds Kick, Owncast, and HLS embed targets', () => {
+    const kick = liveEmbed(readLiveConfig({ LIVE_STREAM_PLATFORM: 'kick', LIVE_KICK_CHANNEL: 'examplekick' }));
+    expect(kick).toMatchObject({ kind: 'iframe', src: 'https://player.kick.com/examplekick' });
+
+    const owncast = liveEmbed(readLiveConfig({ LIVE_STREAM_PLATFORM: 'owncast', LIVE_OWNCAST_URL: 'https://stream.example.com' }));
+    expect(owncast).toMatchObject({ kind: 'iframe', src: 'https://stream.example.com/embed/video' });
+
+    const hls = liveEmbed(
+      readLiveConfig({
+        LIVE_STREAM_PLATFORM: 'hls',
+        LIVE_HLS_URL: 'https://cdn.example.com/live/index.m3u8',
+        LIVE_HLS_POSTER: 'https://cdn.example.com/poster.jpg',
+      }),
+    );
+    expect(hls).toMatchObject({
+      kind: 'hls',
+      src: 'https://cdn.example.com/live/index.m3u8',
+      poster: 'https://cdn.example.com/poster.jpg',
+    });
+  });
+
+  it('adds Twitch parent hosts from the request host and embed allowlist', () => {
+    const twitch = liveEmbed(
+      readLiveConfig({
+        LIVE_STREAM_PLATFORM: 'twitch',
+        LIVE_TWITCH_CHANNEL: 'examplechannel',
+        NEXT_PUBLIC_SITE_URL: 'https://live.example.com',
+      }),
+      undefined,
+      { parents: ['www.johnnybabylon.com', 'live.example.com', 'localhost'] },
+    );
+    expect(twitch?.src).toContain('parent=www.johnnybabylon.com');
+    expect(twitch?.src).toContain('parent=live.example.com');
+    expect(twitch?.src).toContain('parent=localhost');
+  });
+
+  it('uses the fallback platform when the primary reports offline', async () => {
+    const fetchImpl = vi.fn(async (input: RequestInfo | URL) => {
+      if (String(input).includes('/api/status')) {
+        return new Response(JSON.stringify({ online: false }), { status: 200 });
+      }
+      return new Response('no', { status: 404 });
+    }) as unknown as typeof fetch;
+
+    const embed = await resolveLiveEmbed(
+      readLiveConfig({
+        LIVE_STREAM_PLATFORM: 'owncast',
+        LIVE_OWNCAST_URL: 'https://stream.example.com',
+        LIVE_STREAM_FALLBACK_PLATFORM: 'youtube',
+        LIVE_YOUTUBE_CHANNEL_ID: 'UCabcdefghijklmnopqrstuv',
+      }),
+      { fetchImpl },
+    );
+    expect(embed?.platform).toBe('youtube');
+    expect(embed?.src).toContain('live_stream?channel=UCabcdefghijklmnopqrstuv');
   });
 });
 
@@ -311,7 +404,7 @@ describe('live extras', () => {
   });
 
   it('keeps the tip URL only when it is https', () => {
-    expect(readLiveConfig({ LIVE_TIP_URL: 'https://ko-fi.com/johnnybabylon' }).tipUrl).toContain('ko-fi.com');
+    expect(readLiveConfig({ LIVE_TIP_URL: 'https://ko-fi.com/example' }).tipUrl).toContain('ko-fi.com');
     expect(readLiveConfig({ LIVE_TIP_URL: 'http://example.com/tip' }).tipUrl).toBe('');
   });
 
@@ -358,5 +451,35 @@ describe('live extras', () => {
       }),
     );
     expect(unauthorized.status).toBe(401);
+  });
+});
+
+describe('brand isolation and public embed API', () => {
+  it('defaults the brand to eveq and loads the Johnny Babylon example theme from env', () => {
+    expect(readBrand({}).name).toBe('eveq');
+    const branded = readBrand({
+      EVEQ_BRAND_NAME: 'Johnny Babylon',
+      EVEQ_BRAND_URL: 'https://www.johnnybabylon.com',
+      EVEQ_THEME: 'johnny-babylon',
+    });
+    expect(branded.name).toBe('Johnny Babylon');
+    expect(branded.theme.accent).toBe('#e4c98a');
+    expect(branded.theme.displayFont).toBe('cinzel');
+  });
+
+  it('denies embed origins until the allowlist is set', () => {
+    expect(embedAllowedOrigins({})).toEqual([]);
+    expect(originAllowed('https://www.johnnybabylon.com', 'https://live.example.com', {})).toBe(false);
+    expect(
+      originAllowed('https://www.johnnybabylon.com', 'https://live.example.com', {
+        EVEQ_EMBED_ALLOWED_ORIGINS: 'https://www.johnnybabylon.com',
+      }),
+    ).toBe(true);
+  });
+
+  it('keeps public JSON routes closed while live sessions are off', async () => {
+    expect((await publicStatusGet()).status).toBe(404);
+    expect((await publicScheduleGet()).status).toBe(404);
+    expect((await publicArchiveGet()).status).toBe(404);
   });
 });

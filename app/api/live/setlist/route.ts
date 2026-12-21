@@ -1,7 +1,5 @@
+import { liveAdminSecret, presentedSecret, secretMatches, isLiveSessionsEnabled, parseSetList, getLiveSession, openLiveStore } from 'eveq/server';
 import { NextResponse } from 'next/server';
-import { liveAdminSecret, presentedSecret, secretMatches, isLiveSessionsEnabled } from '@/lib/live/flags';
-import { parseSetList } from '@/lib/live/setlist';
-import { getLiveSession, openLiveStore } from '@/lib/live/store';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

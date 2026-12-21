@@ -1,34 +1,36 @@
 {
-  "name": "babylon-live",
+  "name": "eveq-app",
   "version": "0.1.0",
   "private": true,
-  "description": "Standalone, embeddable live sessions app (YouTube player, Discord chat, archive, lessons, alerts, OBS overlays).",
+  "description": "eveq: standalone, embeddable live sessions (player, Discord chat, archive, lessons, alerts, OBS overlays)",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm run build -w eveq && next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p packages/live-sessions/tsconfig.json",
+    "typecheck": "tsc --noEmit && npm run typecheck -w eveq && npm run typecheck -w eveq-bridge && npm run typecheck -w eveq-helper",
+    "bridge": "npm run start -w eveq-bridge",
     "test": "vitest run"
   },
   "dependencies": {
-    "@babylon-live/live-sessions": "*",
     "@vercel/analytics": "^2.0.1",
+    "eveq": "*",
+    "hls.js": "^1.5.20",
     "next": "15.5.29",
     "pg": "^8.23.1",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@eslint/eslintrc": "^3.2.0",
     "@types/node": "^22.10.2",
     "@types/pg": "^8.23.1",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19.0.2",
     "autoprefixer": "^10.4.21",
-    "@eslint/eslintrc": "^3.2.0",
     "eslint": "^9.17.0",
     "eslint-config-next": "^15.1.0",
     "postcss": "8.5.32",

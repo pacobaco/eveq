@@ -1,0 +1,13 @@
+{
+  "name": "Johnny Babylon",
+  "url": "https://www.johnnybabylon.com",
+  "title": "Johnny Babylon live",
+  "description": "Daily live guitar session, Discord chat, archive, lessons, and OBS overlays.",
+  "lessonBookingUrl": "https://www.johnnybabylon.com/lessons",
+  "studioVaultUrl": "https://www.johnnybabylon.com/studio",
+  "theme": "johnny-babylon",
+  "embedAllowedOrigins": [
+    "https://www.johnnybabylon.com",
+    "https://johnnybabylon.com"
+  ]
+}

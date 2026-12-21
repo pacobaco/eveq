@@ -1,79 +1,95 @@
-import type { Metadata } from "next";
-import { Cinzel, IBM_Plex_Mono, Source_Sans_3 } from "next/font/google";
-import { Analytics } from "@vercel/analytics/next";
-import { headers } from "next/headers";
-import "./globals.css";
-import { OverlayShell } from "@/components/OverlayShell";
-import { SiteNav } from "@/components/SiteNav";
-import { brandCssVars, readLiveBrand } from "@/lib/live/brand";
-import { isEmbedPath, isLiveOverlayPath } from "@/lib/live/overlay-path";
+import type { Metadata } from 'next';
+import { Cinzel, IBM_Plex_Mono, Source_Sans_3, Source_Serif_4 } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
+import { headers } from 'next/headers';
+import Link from 'next/link';
+import './globals.css';
+import { brandCssVars, readBrand } from 'eveq/brand';
+import { isLiveOverlayPath } from 'eveq/server';
+import { visibleNav } from '@/lib/nav';
+import { isLiveSessionsEnabled } from 'eveq/server';
+import { PoweredByBadge } from '@/lib/PoweredByBadge';
+import { LAUNCH_HEADLINE, LAUNCH_LEDE } from '@/lib/launch';
 
-const display = Cinzel({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "700"],
-  display: "swap",
-  variable: "--font-display",
+const sans = Source_Sans_3({
+  subsets: ['latin', 'latin-ext'],
+  weight: 'variable',
+  display: 'swap',
+  variable: '--font-body',
 });
 
-const overlay = Cinzel({
-  subsets: ["latin", "latin-ext"],
-  weight: ["500", "700"],
-  display: "swap",
-  variable: "--font-overlay",
+const serif = Source_Serif_4({
+  subsets: ['latin', 'latin-ext'],
+  weight: 'variable',
+  display: 'swap',
+  variable: '--font-serif-fallback',
 });
 
-const body = Source_Sans_3({
-  subsets: ["latin", "latin-ext"],
-  weight: "variable",
-  display: "swap",
-  variable: "--font-body",
+const cinzel = Cinzel({
+  subsets: ['latin', 'latin-ext'],
+  weight: ['500', '700'],
+  display: 'swap',
+  variable: '--font-cinzel',
 });
 
 const mono = IBM_Plex_Mono({
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  display: "swap",
-  variable: "--font-mono",
+  subsets: ['latin', 'latin-ext'],
+  weight: '400',
+  display: 'swap',
+  variable: '--font-mono',
   preload: false,
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  const brand = readLiveBrand();
+  const brand = readBrand();
   return {
     metadataBase: new URL(brand.url),
-    applicationName: `${brand.name} Live`,
+    applicationName: 'eveq',
     title: {
-      default: `${brand.name} Live`,
-      template: `%s | ${brand.name} Live`,
+      default: `${LAUNCH_HEADLINE} · eveq`,
+      template: `%s | ${brand.name}`,
     },
-    description: `Daily live sessions with ${brand.name}: player, Discord chat, archive, and lesson sheets.`,
+    description: LAUNCH_LEDE,
   };
 }
 
-export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const brand = readLiveBrand();
-  const headerList = await headers();
-  const pathname = headerList.get("x-live-pathname") || "";
-  const overlayPath = isLiveOverlayPath(pathname);
-  const embedPath = isEmbedPath(pathname);
-  const vars = brandCssVars(brand);
-  const fonts = `${display.variable} ${overlay.variable} ${body.variable} ${mono.variable}`;
+export const viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  colorScheme: 'dark',
+} as const;
 
-  if (overlayPath) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const brand = readBrand();
+  const headerList = await headers();
+  const pathname = headerList.get('x-pathname') || headerList.get('next-url') || '';
+  const overlay = isLiveOverlayPath(pathname);
+  const embed = pathname.startsWith('/embed');
+  const home = pathname === '/';
+  const appShell = pathname.startsWith('/control') || pathname.startsWith('/setup');
+  const displayVar = brand.theme.displayFont === 'cinzel' ? cinzel.variable : serif.variable;
+  const vars = {
+    ...brandCssVars(brand.theme),
+    '--font-display': brand.theme.displayFont === 'cinzel' ? 'var(--font-cinzel)' : 'var(--font-serif-fallback)',
+    '--font-overlay': brand.theme.displayFont === 'cinzel' ? 'var(--font-cinzel)' : 'var(--font-serif-fallback)',
+  } as React.CSSProperties;
+
+  if (overlay) {
     return (
-      <html lang="en" className={`${fonts} overlay-root`} style={vars}>
-        <body className="overlay-body m-0 bg-transparent antialiased">
-          <OverlayShell>{children}</OverlayShell>
+      <html lang="en" className={`${cinzel.variable} ${serif.variable}`} style={vars}>
+        <body className="overlay-body m-0 bg-transparent text-eveq-accent antialiased" style={{ background: 'transparent' }}>
+          {children}
+          <PoweredByBadge variant="overlay" />
           <Analytics />
         </body>
       </html>
     );
   }
 
-  if (embedPath) {
+  if (embed) {
     return (
-      <html lang="en" className={`${fonts} embed-root`} style={vars}>
-        <body className="embed-body min-h-screen bg-babylon-bg font-sans text-babylon-ink antialiased">
+      <html lang="en" className={`${sans.variable} ${displayVar} ${mono.variable} ${cinzel.variable}`} style={vars}>
+        <body className="embed-body min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased">
           {children}
           <Analytics />
         </body>
@@ -81,18 +97,60 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     );
   }
 
+  if (appShell) {
+    return (
+      <html lang="en" className={`${sans.variable} ${displayVar} ${mono.variable} ${cinzel.variable}`} style={vars}>
+        <body className="min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased">
+          {children}
+          <Analytics />
+        </body>
+      </html>
+    );
+  }
+
+  const nav = visibleNav(isLiveSessionsEnabled());
+
   return (
-    <html lang="en" className={fonts} style={vars}>
-      <body className="min-h-screen bg-babylon-bg font-sans text-babylon-ink antialiased">
-        <SiteNav />
-        {children}
-        <footer className="mt-16 pb-8">
-          <div className="mx-auto w-[min(1180px,92vw)] pt-6 text-sm text-babylon-muted">
+    <html lang="en" className={`${sans.variable} ${displayVar} ${mono.variable} ${cinzel.variable}`} style={vars}>
+      <body
+        className={
+          home
+            ? 'zine-home min-h-screen font-sans antialiased'
+            : 'min-h-screen bg-eveq-bg font-sans text-eveq-ink antialiased'
+        }
+      >
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        <header className={home ? 'zine-header' : 'border-b border-white/10'}>
+          <div className="mx-auto flex w-[min(1180px,92vw)] items-center justify-between py-4">
+            <Link href="/" className={home ? 'zine-brand' : 'font-serif text-xl tracking-[-.04em]'}>
+              {home ? 'eveq' : brand.name}
+            </Link>
+            <nav className={home ? 'zine-nav' : 'flex gap-4 text-sm text-eveq-muted'} aria-label="Primary">
+              {nav.map((item) => (
+                <Link key={item.href} href={item.href} className={home ? 'zine-nav-link' : 'hover:text-eveq-ink'}>
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+        </header>
+        <div id="main">{children}</div>
+        <footer className={home ? 'zine-footer' : 'mt-16 pb-8'}>
+          <div className={home ? 'zine-footer-inner' : 'mx-auto w-[min(1000px,92vw)] text-sm text-eveq-muted'}>
             <p>
-              <a href={brand.url} className="underline outline-offset-2">
-                {brand.name}
-              </a>
+              eveq live sessions
+              {brand.url ? (
+                <>
+                  {' · '}
+                  <a href={brand.url} className="underline outline-offset-2">
+                    {brand.name}
+                  </a>
+                </>
+              ) : null}
             </p>
+            <PoweredByBadge variant="footer" />
           </div>
         </footer>
         <Analytics />

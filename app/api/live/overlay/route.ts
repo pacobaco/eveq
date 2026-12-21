@@ -1,7 +1,5 @@
+import { openLiveExtras, isLiveSessionsEnabled, liveOverlaySecret, presentedSecret, secretMatches, mergeOverlay, parseOverlayInput } from 'eveq/server';
 import { NextResponse } from 'next/server';
-import { openLiveExtras } from '@/lib/live/extras-store';
-import { isLiveSessionsEnabled, liveOverlaySecret, presentedSecret, secretMatches } from '@/lib/live/flags';
-import { mergeOverlay, parseOverlayInput } from '@/lib/live/overlay';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';

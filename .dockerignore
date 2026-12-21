@@ -1,7 +1,9 @@
 node_modules
 .next
 .git
+.env
 .env*.local
 data/live-sessions.json
 data/live-setlists.json
 data/live-extras.json
+npm-debug.log

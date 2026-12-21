@@ -1,0 +1,30 @@
+{
+  "bindHost": "127.0.0.1",
+  "bindPort": 4455,
+  "eveqBaseUrl": "http://127.0.0.1:3000",
+  "adapters": {
+    "obs": {
+      "url": "ws://127.0.0.1:4455",
+      "screenScene": "Screen"
+    },
+    "midi": {
+      "mappingPath": "./config/midi-mapping.example.json",
+      "port": ""
+    },
+    "http": {
+      "host": "127.0.0.1",
+      "port": 4488
+    },
+    "camera": {
+      "protocol": "visca-ip",
+      "host": ""
+    },
+    "lights": {
+      "bridgeUrl": "http://127.0.0.1",
+      "sceneMap": {
+        "Guitar close": "example-hue-scene-id",
+        "Wide room": "example-hue-scene-id-2"
+      }
+    }
+  }
+}

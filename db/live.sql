@@ -15,8 +15,11 @@ CREATE TABLE IF NOT EXISTS live_sessions (
   archived_at timestamptz NOT NULL,
   chat jsonb NOT NULL DEFAULT '[]'::jsonb,
   set_list jsonb NOT NULL DEFAULT '[]'::jsonb,
-  CONSTRAINT live_sessions_platform_chk CHECK (platform IN ('youtube', 'twitch'))
+  CONSTRAINT live_sessions_platform_chk CHECK (platform IN ('youtube', 'twitch', 'kick', 'owncast', 'hls'))
 );
+
+ALTER TABLE live_sessions DROP CONSTRAINT IF EXISTS live_sessions_platform_chk;
+ALTER TABLE live_sessions ADD CONSTRAINT live_sessions_platform_chk CHECK (platform IN ('youtube', 'twitch', 'kick', 'owncast', 'hls'));
 
 ALTER TABLE live_sessions ADD COLUMN IF NOT EXISTS set_list jsonb NOT NULL DEFAULT '[]'::jsonb;
 

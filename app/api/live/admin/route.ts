@@ -1,13 +1,10 @@
+import { goingLiveCopy, readLiveConfig, isLiveSessionsEnabled, liveAdminSecret, presentedSecret, secretMatches, todayWindow } from 'eveq/server';
 import { NextResponse } from 'next/server';
-import { goingLiveCopy } from '@/lib/live/going-live';
-import { readLiveConfig } from '@/lib/live/config';
-import { isLiveSessionsEnabled, liveAdminSecret, presentedSecret, secretMatches } from '@/lib/live/flags';
-import { todayWindow } from '@/lib/live/schedule';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const COOKIE = 'jb_live_admin';
+const COOKIE = 'eveq_live_admin';
 
 export async function POST(req: Request) {
   if (!isLiveSessionsEnabled()) {
